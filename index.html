@@ -355,7 +355,7 @@
   <script>
 /* AUTO-UPDATE: checks version.txt; if a newer version exists, refreshes itself once. */
 (function(){
-  var V = "20261129-r27";
+  var V = "20261130-r28";
   function check(){
     fetch("version.txt?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.text(); })
@@ -797,6 +797,29 @@
         <p class="player-fallback" id="player-fallback" hidden>The video could not be loaded — <a id="player-fallback-link" href="#" target="_blank" rel="noopener">tap here to open the video</a></p>
       </div>
     </div>
+
+    <script>
+/* Shuffle on refresh (Palak, 2026-11-30): har refresh par video cards ka order
+   random ho jata hai aur numbering (Video 1…34) naye order ke hisab se badal
+   jati hai — koi ek fixed pattern nahi rehta. */
+(function () {
+  var list = document.querySelector('.video-list');
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.proj'));
+  if (cards.length < 2) return;
+  for (var i = cards.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+  }
+  cards.forEach(function (card, idx) {
+    list.appendChild(card);
+    var tag = card.querySelector('.proj-meta .tag');
+    if (tag) tag.textContent = 'Video ' + (idx + 1);
+    var img = card.querySelector('.proj-thumb img');
+    if (img) img.setAttribute('loading', idx < 2 ? 'eager' : 'lazy');
+  });
+})();
+</script>
 
     <script>
       (function () {
