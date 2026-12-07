@@ -355,13 +355,13 @@
   <script>
 /* AUTO-UPDATE: checks version.txt; if a newer version exists, refreshes itself once. */
 (function(){
-  var V = "20261205-r29";
+  var V = "20261207-r30";
   function check(){
     fetch("version.txt?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.text(); })
       .then(function(t){
         t = (t || "").trim();
-        if(t && t !== V){ location.replace(location.pathname + "?v=" + encodeURIComponent(t)); }
+        if(t && t !== V){ location.replace(location.pathname + "?v=" + encodeURIComponent(t) + location.hash); }
       })
       .catch(function(){});
   }
@@ -377,6 +377,12 @@
         .proj-thumb video.pv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
         .proj-thumb .play-btn { display: none; }
       }
+    </style>
+    <style>
+      /* Per-video share button (Palak, 2026-12-07): har video card ke top-right par */
+      .proj { position: relative; }
+      .share-btn { position: absolute; top: 10px; right: 10px; z-index: 6; font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; color: #3d2b1f; background: #fff8e7; border: 2px solid #3d2b1f; box-shadow: 2px 2px 0 #3d2b1f; cursor: pointer; }
+      .share-btn:active { transform: translate(2px, 2px); box-shadow: none; }
     </style>
 </head>
   <body>
@@ -748,6 +754,13 @@
             </button>
             <div class="proj-meta"><span class="t">Kickraft Christmas List Video</span><span class="tag">Video 35</span></div>
           </article>
+          <article class="proj">
+            <button type="button" class="proj-thumb" data-src="videos/video-36.mp4?v=r30" data-poster="videos/video-36-poster.jpg?v=r30" data-title="Trending Edits Can Be Done" aria-label="Play video: Trending Edits Can Be Done">
+              <img src="videos/video-36-poster.jpg?v=r30" alt="Trending Edits Can Be Done — video thumbnail" loading="lazy" decoding="async" />
+              <span class="play-btn"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z" fill="#f28cc4" stroke="#3d2b1f" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="proj-meta"><span class="t">Trending Edits Can Be Done</span><span class="tag">Video 36</span></div>
+          </article>
         </div>
         <p class="video-empty-note">More videos coming soon — each new video will be added to this grid.</p>
       </div>
@@ -1019,6 +1032,69 @@
     });
   }, { threshold: 0.2 });
   videos.forEach(function (v) { io.observe(v); });
+})();
+</script>
+
+  <script>
+/* Per-video share links (Palak, 2026-12-07): har video card ke top par Share
+   button — uski link (site + #video-N) copy hoti hai; link kholne par
+   portfolio usi video par khulta hai aur video play hoti hai. Slug
+   (video-36) stable hai — shuffle se badalne wala "Video N" number nahi. */
+(function () {
+  function slugOf(btn) {
+    var src = btn.getAttribute('data-src') || '';
+    var m = src.match(/videos\/(video-\d+)\.mp4/);
+    return m ? m[1] : null;
+  }
+  function shareLink(slug) {
+    return location.origin + location.pathname + '#' + slug;
+  }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+  var thumbs = document.querySelectorAll('.proj-thumb[data-src]');
+  thumbs.forEach(function (btn) {
+    var slug = slugOf(btn);
+    if (!slug) return;
+    var card = btn.closest('.proj');
+    if (!card) return;
+    var share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'share-btn';
+    share.textContent = 'Share';
+    share.setAttribute('aria-label', 'Copy link to video: ' + (btn.getAttribute('data-title') || slug));
+    share.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      copyText(shareLink(slug), function (ok) {
+        share.textContent = ok ? 'Copied!' : 'Copy link';
+        setTimeout(function () { share.textContent = 'Share'; }, 2000);
+      });
+    });
+    card.appendChild(share);
+  });
+  function openFromHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h || h.indexOf('video-') !== 0) return;
+    var target = null;
+    thumbs.forEach(function (btn) { if (slugOf(btn) === h) target = btn; });
+    if (!target) return;
+    target.scrollIntoView({ block: 'center' });
+    setTimeout(function () { target.click(); }, 350);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', openFromHash);
+  } else { openFromHash(); }
 })();
 </script>
 </body>
