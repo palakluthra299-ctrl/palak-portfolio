@@ -185,8 +185,10 @@
         font-family: var(--display); font-weight: 700; font-size: 0.82rem; line-height: 1.1; padding: 6px;
       }
       .tool-chip .t-ico { font-size: 1.15rem; line-height: 1; }
-      .contact-list, .skill-list { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+      .contact-list { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+      .skill-list { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
       .contact-list .pill, .skill-list .pill { box-shadow: var(--shadow-sm); font-size: 0.98rem; }
+      .skill-list .pill { white-space: normal; line-height: 1.25; text-align: left; }
       .pill .sub { font-family: var(--body); font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
       .know-more {
         margin-top: 18px; background: var(--yellow-pop); font-size: 1.05rem; cursor: pointer;
@@ -355,7 +357,7 @@
   <script>
 /* AUTO-UPDATE: checks version.txt; if a newer version exists, refreshes itself once. */
 (function(){
-  var V = "20261209-r35";
+  var V = "20261213-r36";
   function check(){
     fetch("version.txt?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.text(); })
@@ -484,13 +486,23 @@
           <div class="panel panel-skills">
             <h3>SKILLS</h3>
             <div class="skill-list">
-              <span class="pill" style="background:var(--paper)">AI Ad Videos</span>
-              <span class="pill" style="background:var(--yellow)">Reels &amp; Shorts</span>
-              <span class="pill" style="background:var(--sky)">Brand Videos</span>
-              <span class="pill" style="background:var(--mint)">Product Videos</span>
+              <span class="pill" style="background:var(--paper)">AI video generation</span>
+              <span class="pill" style="background:var(--yellow)">Advanced prompt engineering &amp; JSON prompting</span>
+              <span class="pill" style="background:var(--sky)">AI UGC and product advertisements</span>
+              <span class="pill" style="background:var(--mint)">Scriptwriting &amp; storyboarding</span>
+              <span class="pill" style="background:var(--paper)">Cinematic direction and camera angles</span>
+              <span class="pill" style="background:var(--purple-soft)">Character consistency workflows</span>
+              <span class="pill" style="background:var(--salmon)">Image-to-video generation</span>
+              <span class="pill" style="background:var(--paper)">Commercial client handling</span>
+              <span class="pill" style="background:var(--yellow)">AI tools research</span>
+              <span class="pill" style="background:var(--sky)">AI-assisted video editing automation</span>
+              <span class="pill" style="background:var(--mint)">AI Ad Videos</span>
+              <span class="pill" style="background:var(--paper)">Reels &amp; Shorts</span>
+              <span class="pill" style="background:var(--purple-soft)">Brand Videos</span>
+              <span class="pill" style="background:var(--salmon)">Product Videos</span>
               <span class="pill" style="background:var(--paper)">UGC Ads</span>
-              <span class="pill" style="background:var(--purple-soft)">Hindi Voiceover Videos</span>
-              <span class="pill" style="background:var(--salmon)">AI Storytelling</span>
+              <span class="pill" style="background:var(--yellow)">Hindi Voiceover Videos</span>
+              <span class="pill" style="background:var(--sky)">AI Storytelling</span>
             </div>
             <a class="pill know-more" href="#my-videos">Know More ↓</a>
           </div>
