@@ -357,7 +357,7 @@
   <script>
 /* AUTO-UPDATE: checks version.txt; if a newer version exists, refreshes itself once. */
 (function(){
-  var V = "20261217-r38";
+  var V = "20261217-r39";
   function check(){
     fetch("version.txt?ts=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.text(); })
@@ -814,6 +814,13 @@
               <span class="play-btn"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z" fill="#f28cc4" stroke="#3d2b1f" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
             </button>
             <div class="proj-meta"><span class="t">Micro Drama Story Video</span><span class="tag">Video 42</span></div>
+          </article>
+          <article class="proj">
+            <button type="button" class="proj-thumb" data-src="videos/video-43.mp4?v=r39" data-poster="videos/video-43-poster.jpg?v=r39" data-title="The Power of Self-Talk" aria-label="Play video: The Power of Self-Talk">
+              <img src="videos/video-43-poster.jpg?v=r39" alt="The Power of Self-Talk — video thumbnail" loading="lazy" decoding="async" />
+              <span class="play-btn"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z" fill="#f28cc4" stroke="#3d2b1f" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="proj-meta"><span class="t">The Power of Self-Talk</span><span class="tag">Video 43</span></div>
           </article>
         </div>
         <p class="video-empty-note">More videos coming soon — each new video will be added to this grid.</p>
