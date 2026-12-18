@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://palakaicreator.vercel.app/sitemap.xml
